@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "JobHarvest — Multi-Platform Job Scraper",
+  "version": "1.0.0",
+  "description": "Scrapes job listings from LinkedIn, Indeed, Glassdoor, and more with human-like behavior.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://www.indeed.com/*",
+    "https://www.glassdoor.com/*",
+    "https://www.glassdoor.co.uk/*",
+    "https://www.seek.com.au/*",
+    "https://www.monster.com/*",
+    "https://www.ziprecruiter.com/*",
+    "https://jobs.lever.co/*",
+    "https://boards.greenhouse.io/*",
+    "https://wellfound.com/*",
+    "https://www.workatastartup.com/*",
+    "https://remoteok.com/*",
+    "https://weworkremotely.com/*",
+    "https://*.workday.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/*",
+        "https://www.indeed.com/*",
+        "https://www.glassdoor.com/*",
+        "https://www.glassdoor.co.uk/*",
+        "https://www.seek.com.au/*",
+        "https://www.monster.com/*",
+        "https://www.ziprecruiter.com/*",
+        "https://jobs.lever.co/*",
+        "https://boards.greenhouse.io/*",
+        "https://wellfound.com/*",
+        "https://remoteok.com/*",
+        "https://weworkremotely.com/*",
+        "https://*.workday.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
